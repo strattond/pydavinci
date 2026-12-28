@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import Optional, Union
 
-from pydantic import DirectoryPath
+from pydantic import DirectoryPath # noqa: TC002
 
 
 def bool_to_intstr(bool: bool) -> str:

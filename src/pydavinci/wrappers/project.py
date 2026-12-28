@@ -73,9 +73,9 @@ class Project:
         return self._obj.GetTimelineCount()
 
     @property
-    def timelines(self) -> Union[list["Timeline"], None]:
+    def timelines(self) -> list["Timeline"]:
         """
-        Returns all timelines
+        Returns all timelines.  If no timelines exist, returns an empty list.
 
         Returns:
             list[Timeline]: timelines
@@ -88,7 +88,7 @@ class Project:
         for i in range(count):
             timelines.append(Timeline(self._obj.GetTimelineByIndex(i + 1)))
 
-        return timelines if timelines else None
+        return timelines
 
     def timeline_from_unique_id(self, unique_id: str) -> Optional["Timeline"]:
         """

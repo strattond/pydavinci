@@ -336,14 +336,15 @@ class TimelineItem(FusionCompMixin, EffectMixin, GradeMixin):
             return False
 
     @property
-    def mediapoolitem(self) -> "MediaPoolItem":
+    def mediapoolitem(self) -> "Optional[MediaPoolItem]":
         """
         Returns the corresponding ``MediaPoolItem`` for this ``TimelineItem``
 
         Returns:
-            MediaPoolItem: ``MediaPoolItem``
+            Optional[MediaPoolItem]: ``MediaPoolItem``, or None if the item is not a from the media pool (e.g. a cross dissolve)
         """
-        return MediaPoolItem(self._obj.GetMediaPoolItem())
+        mpi = self._obj.GetMediaPoolItem()
+        return MediaPoolItem(mpi) if mpi else None
 
     @property
     def compound_clip(self) -> "Optional[CompoundClip]":

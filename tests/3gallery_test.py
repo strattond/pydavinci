@@ -68,6 +68,8 @@ def test_resolve_pages():
     assert resolve.page == "media"
     resolve.page = "cut"
     assert resolve.page == "cut"
+    resolve.page = "photo"
+    assert resolve.page == "photo"
     resolve.page = "fusion"
     assert resolve.page == "fusion"
     resolve.page = "fairlight"

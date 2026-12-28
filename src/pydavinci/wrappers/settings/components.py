@@ -2,7 +2,7 @@
 #   filename:  settings.py
 #   timestamp: 2022-04-27T02:50:45+00:00
 
-from pathlib import Path
+from pathlib import Path # noqa: TC003
 from typing import Optional, Union
 
 from pydantic import DirectoryPath, Field, field_validator

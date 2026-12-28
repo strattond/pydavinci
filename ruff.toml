@@ -1,4 +1,6 @@
+src = ["src"]
 
+[lint]
 # Enable flake8-bugbear (`B`) rules.
 select = [
     "B",
@@ -8,6 +10,9 @@ select = [
     "TCH",
     "B9",
 ]
+
+# Avoid trying to fix flake8-bugbear (`B`) violations.
+unfixable = ["B"]
 
 # Never enforce `E501` (line length violations).
 ignore = [
@@ -21,14 +26,9 @@ ignore = [
     "W293",
 ]
 
-src = ["src"]
-
-# Avoid trying to fix flake8-bugbear (`B`) violations.
-unfixable = ["B"]
-
-[mccabe]
+[lint.mccabe]
 max-complexity = 18
 
 # Ignore `E402` (import violations) in all `__init__.py` files.
-[per-file-ignores]
+[lint.per-file-ignores]
 "__init__.py" = ["E402"]
