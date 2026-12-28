@@ -7,12 +7,14 @@ from pydavinci.wrappers.marker import MarkerCollection
 
 if TYPE_CHECKING:
     from pydavinci.wrappers._resolve_stubs import (
+        ClipProperties,
         DeblurOptions,
         ExportFrameOptions,
+        ExportFrameResult,
         ExportThumbnailsOptions,
         ExportThumbnailsResult,
         PyRemoteMediaPoolItem,
-        Transcription,
+        Transcription
     )
     from pydavinci.wrappers.compoundclip import CompoundClip
     from pydavinci.wrappers.folder import Folder
@@ -178,7 +180,7 @@ class MediaPoolItem:
         return self._obj.ClearClipColor()
 
     @property
-    def properties(self) -> Union[str, Dict[Any, Any]]:
+    def properties(self) -> Union[str, "ClipProperties"]:
         """
         Gets all clip properties
 
@@ -354,7 +356,7 @@ class MediaPoolItem:
 
     def export_frame(
         self, frame_offset: int = 0, options: Optional["ExportFrameOptions"] = None
-    ) -> Dict[str, Any]:
+    ) -> "ExportFrameResult":
         """
         Exports a frame of this clip as a still image
 
@@ -364,7 +366,7 @@ class MediaPoolItem:
                 (``"jpg"``/``"png"``), ``filePath``, ``maxDimension``. Defaults to a base64 encoded jpg.
 
         Returns:
-            dict: ``success``, ``error`` and ``data`` (base64 image for ``"encodedString"``)
+            ExportFrameResult: Result of the export operation
         """
         if options is None:
             return self._obj.ExportFrame(frame_offset)

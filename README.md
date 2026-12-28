@@ -68,7 +68,7 @@ Here's a quick list of changes and added API support not present in the [origina
 - Added [timeline.settings.timecode](https://github.com/in03/pydavinci/commit/67bb10f07414df040c511ff781cacd5c1d2eda4c) setter
 - Support Resolve's [GetUniqueID](https://github.com/in03/pydavinci/commit/f7520595a3708a0ca2b64a151de014c9b61b7318) method
 
-### DaVinci Resolve Studio 21.2.2 API (0.4.0)
+### DaVinci Resolve Studio 21.2.2 API
 
 Tested with DaVinci Resolve Studio 21.2.2 and Python 3.15.
 
